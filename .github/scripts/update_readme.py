@@ -7,7 +7,7 @@ Environment:
   HIDE_REPOS    comma-separated repository names to leave out of "Projects"
 
 Sections it fills (everything else in the README is left alone):
-  <!-- lately:start --> ... <!-- lately:end -->      what you pushed to or sent pull requests to recently
+  <!-- lately:start --> ... <!-- lately:end -->      what you pushed to or sent pull requests to recently (optional)
   <!-- projects:start --> ... <!-- projects:end -->  your newest public repositories, with their descriptions
 
 A repository shows up in "Projects" when it is yours, public, not a fork, not archived, has a
@@ -134,7 +134,9 @@ def main():
     repos = own_repos(user)
     with open(readme, encoding="utf-8") as f:
         text = f.read()
-    new = replace_section(text, "lately", lately(user, repos))
+    new = text
+    if "<!-- lately:start -->" in text or "<!-- lately:end -->" in text:
+        new = replace_section(text, "lately", lately(user, repos))
     new = replace_section(new, "projects", projects(repos))
     if new != text:
         with open(readme, "w", encoding="utf-8", newline="\n") as f:
