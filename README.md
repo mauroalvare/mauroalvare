@@ -2,13 +2,14 @@
 
 I'm a computer engineering student who enjoys making games, writing tools and scripts for pretty much anything. I'm also into emulation, reverse engineering and low-level programming, from CPU instruction sets to graphics. Every now and then, I fix someone's PC too.
 
-Currently working on [AstroHybrid](https://github.com/mauroalvare/pcportastrobot), a native PC port of Astro Bot for Windows and Linux.
+Currently working on [Astroport Deluxe](https://github.com/mauroalvare/astroport-deluxe), an unofficial PC port of Astro Bot for Windows and Linux. It's based on [AstroHybrid](https://github.com/imnotsharingmyname/pcportastrobot), where I also contribute.
 
 ## Projects
 
 <!-- projects:start -->
 | Project | Description | Stack |
 | :--- | :--- | :--- |
+| [**astroport-deluxe**](https://github.com/mauroalvare/astroport-deluxe)<br/><sub>[Releases](https://github.com/mauroalvare/astroport-deluxe/releases) · [Website](https://mauroalvare.github.io/astroport-deluxe/)</sub> | Unofficial PC port of Astro Bot for Windows and Linux: faster, with HDR, 21:9 and 32:9, and a launcher in ten languages. Based on AstroHybrid. | `C#` `C++` `Python` `PowerShell` `Avalonia` `Vulkan` |
 | [**RetroFusion**](https://github.com/mauroalvare/RetroFusion)<br/><sub>[Latest release](https://github.com/mauroalvare/RetroFusion/releases/latest)</sub> | Retro emulator for Windows and Linux (Z80, 8080/8088, 6502; C64, NES, ZX Spectrum, arcade, PC) that can mix mechanics from different 8-bit games with AI and generate new games in assembly. | `C#` `Python` |
 | [**arduino-ti3**](https://github.com/mauroalvare/arduino-ti3)<br/><sub>[Live demo](https://mauroalvare.github.io/arduino-ti3/)</sub> | Arduino project that monitors electricity use in classrooms, with a web dashboard to see where energy is being wasted. | `JavaScript` `CSS` `HTML` |
 <!-- projects:end -->
@@ -138,6 +139,6 @@ Currently working on [AstroHybrid](https://github.com/mauroalvare/pcportastrobot
 ## GitHub stats
 
 <p align="center">
-  <img width="45%" src="https://github-readme-stats.vercel.app/api?username=mauroalvare&amp;show_icons=true&amp;hide_rank=true&amp;hide=stars,issues,contribs&amp;show=prs_merged&amp;include_all_commits=true&amp;custom_title=Activity&amp;card_width=320&amp;bg_color=00000000&amp;title_color=2f81f7&amp;text_color=8b949e&amp;icon_color=2f81f7&amp;hide_border=true" alt="GitHub activity" />
-  <img width="45%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mauroalvare&amp;layout=compact&amp;langs_count=4&amp;card_width=320&amp;bg_color=00000000&amp;title_color=2f81f7&amp;text_color=8b949e&amp;icon_color=2f81f7&amp;hide_border=true" alt="Most used languages" />
+  <img width="45%" src="https://raw.githubusercontent.com/mauroalvare/mauroalvare/output/activity.svg" alt="GitHub activity" />
+  <img width="45%" src="https://raw.githubusercontent.com/mauroalvare/mauroalvare/output/languages.svg" alt="Most used languages" />
 </p>

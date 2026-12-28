@@ -25,6 +25,11 @@ import urllib.request
 MAX_PROJECTS = 4
 LATELY_DAYS = 45
 MIN_LANGUAGE_SHARE = 0.03
+# Repository topics that belong in the "Stack" column, and how to write them.
+STACK_TOPICS = {
+    "arduino": "Arduino", "avalonia": "Avalonia", "dotnet": ".NET", "godot": "Godot", "nodejs": "Node.js",
+    "opengl": "OpenGL", "unity": "Unity", "unreal-engine": "Unreal Engine", "vulkan": "Vulkan",
+}
 
 
 def api(path):
@@ -97,6 +102,8 @@ def projects(repos):
         links = []
         if api(f"/repos/{repo['full_name']}/releases/latest"):
             links.append(f"[Latest release]({repo['html_url']}/releases/latest)")
+        elif api(f"/repos/{repo['full_name']}/releases?per_page=1"):  # only pre-releases so far
+            links.append(f"[Releases]({repo['html_url']}/releases)")
         homepage = (repo.get("homepage") or "").strip()
         if homepage:
             links.append(f"[Website]({homepage})")
@@ -108,7 +115,7 @@ def projects(repos):
         total = sum(languages.values()) or 1
         stack = [name for name, size in sorted(languages.items(), key=lambda kv: -kv[1])
                  if size / total >= MIN_LANGUAGE_SHARE][:4]
-        stack += [t for t in repo.get("topics", []) if t not in {s.lower() for s in stack}][:4]
+        stack += [STACK_TOPICS[t] for t in repo.get("topics", []) if t in STACK_TOPICS]
 
         name = f"[**{md_escape(repo['name'])}**]({repo['html_url']})"
         if links:
