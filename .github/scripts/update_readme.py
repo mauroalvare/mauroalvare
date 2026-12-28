@@ -4,13 +4,14 @@
 Usage: python3 update_readme.py <github-user> <README.md>
 Environment:
   GITHUB_TOKEN  token for the GitHub API (the workflow's token is enough)
-  HIDE_REPOS    comma-separated repository names to leave out of "Projects"
+  HIDE_REPOS    comma-separated repository names to leave out of "More projects"
+  FEATURED_REPO the repository with its own section at the top, also left out of "More projects"
 
 Sections it fills (everything else in the README is left alone):
   <!-- lately:start --> ... <!-- lately:end -->      what you pushed to or sent pull requests to recently (optional)
   <!-- projects:start --> ... <!-- projects:end -->  your newest public repositories, with their descriptions
 
-A repository shows up in "Projects" when it is yours, public, not a fork, not archived, has a
+A repository shows up in "More projects" (its card is drawn by stats.py) when it is yours, public, not a fork, not archived, has a
 description and is not listed in HIDE_REPOS. The newest pushes come first.
 """
 import datetime as dt
@@ -21,15 +22,10 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from html import escape
 
 MAX_PROJECTS = 4
 LATELY_DAYS = 45
-MIN_LANGUAGE_SHARE = 0.03
-# Repository topics that belong in the "Stack" column, and how to write them.
-STACK_TOPICS = {
-    "arduino": "Arduino", "avalonia": "Avalonia", "dotnet": ".NET", "godot": "Godot", "nodejs": "Node.js",
-    "opengl": "OpenGL", "unity": "Unity", "unreal-engine": "Unreal Engine", "vulkan": "Vulkan",
-}
 
 
 def api(path):
@@ -48,10 +44,6 @@ def api(path):
 
 def parse_time(value):
     return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
-
-
-def md_escape(text):
-    return re.sub(r"([\\`*_\[\]|<>])", r"\\\1", text.strip())
 
 
 def join_links(items):
@@ -96,36 +88,30 @@ def lately(user, repos):
     return "Lately I've been " + " and ".join(parts) + "."
 
 
-def projects(repos):
-    rows = []
-    for repo in [r for r in repos if r.get("description")][:MAX_PROJECTS]:
-        links = []
+def listed(repos):
+    """The repositories of the "More projects" section."""
+    featured = os.environ.get("FEATURED_REPO", "").strip().lower()
+    return [r for r in repos if r.get("description") and r["name"].lower() != featured][:MAX_PROJECTS]
+
+
+def projects(user, repos):
+    cards, links = [], []
+    for repo in listed(repos):
+        url, name = repo["html_url"], repo["name"]
+        image = f"https://raw.githubusercontent.com/{user}/{user}/output/project-{name}.svg"
+        cards.append(f'<a href="{url}"><img src="{image}" width="400" alt="{escape(name)}: {escape(repo["description"])}" /></a>')
         if api(f"/repos/{repo['full_name']}/releases/latest"):
-            links.append(f"[Latest release]({repo['html_url']}/releases/latest)")
+            links.append(f"[{name}: latest release]({url}/releases/latest)")
         elif api(f"/repos/{repo['full_name']}/releases?per_page=1"):  # only pre-releases so far
-            links.append(f"[Releases]({repo['html_url']}/releases)")
+            links.append(f"[{name}: releases]({url}/releases)")
         homepage = (repo.get("homepage") or "").strip()
         if homepage:
-            links.append(f"[Website]({homepage})")
+            links.append(f"[{name}: website]({homepage})")
         elif repo.get("has_pages"):
-            owner = repo["owner"]["login"].lower()
-            links.append(f"[Live demo](https://{owner}.github.io/{repo['name']}/)")
-
-        languages = api(f"/repos/{repo['full_name']}/languages") or {}
-        total = sum(languages.values()) or 1
-        stack = [name for name, size in sorted(languages.items(), key=lambda kv: -kv[1])
-                 if size / total >= MIN_LANGUAGE_SHARE][:4]
-        stack += [STACK_TOPICS[t] for t in repo.get("topics", []) if t in STACK_TOPICS]
-
-        name = f"[**{md_escape(repo['name'])}**]({repo['html_url']})"
-        if links:
-            name += "<br/><sub>" + " · ".join(links) + "</sub>"
-        stack_md = " ".join(f"`{s}`" for s in stack)
-        rows.append(f"| {name} | {md_escape(repo['description'])} | {stack_md} |")
-
-    if not rows:
+            links.append(f"[{name}: live demo](https://{user.lower()}.github.io/{name}/)")
+    if not cards:
         return "_No public projects yet._"
-    return "\n".join(["| Project | Description | Stack |", "| :--- | :--- | :--- |", *rows])
+    return "\n".join(cards) + ("\n\n" + " · ".join(links) if links else "")
 
 
 def replace_section(text, key, content):
@@ -144,7 +130,7 @@ def main():
     new = text
     if "<!-- lately:start -->" in text or "<!-- lately:end -->" in text:
         new = replace_section(text, "lately", lately(user, repos))
-    new = replace_section(new, "projects", projects(repos))
+    new = replace_section(new, "projects", projects(user, repos))
     if new != text:
         with open(readme, "w", encoding="utf-8", newline="\n") as f:
             f.write(new)

@@ -2,16 +2,21 @@
 
 I'm a computer engineering student who enjoys making games, writing tools and scripts for pretty much anything. I'm also into emulation, reverse engineering and low-level programming, from CPU instruction sets to graphics. Every now and then, I fix someone's PC too.
 
-Currently working on [Astroport Deluxe](https://github.com/mauroalvare/astroport-deluxe), an unofficial PC port of Astro Bot for Windows and Linux. It's based on [AstroHybrid](https://github.com/imnotsharingmyname/pcportastrobot), where I also contribute.
+## Astroport Deluxe
 
-## Projects
+<a href="https://github.com/mauroalvare/astroport-deluxe"><img src="https://raw.githubusercontent.com/mauroalvare/mauroalvare/main/assets/astroport-deluxe.svg" width="100%" alt="Astroport Deluxe, unofficial PC port of Astro Bot for Windows and Linux" /></a>
+
+What I'm working on now: an unofficial PC port of Astro Bot, based on [AstroHybrid](https://github.com/imnotsharingmyname/pcportastrobot), where I also contribute. On my PC, the Sky Garden level goes from 53 to 61 FPS and Hoover from 63 to 89.
+
+**[Download](https://github.com/mauroalvare/astroport-deluxe/releases)** · **[Website](https://mauroalvare.github.io/astroport-deluxe/)** · **[Source code](https://github.com/mauroalvare/astroport-deluxe)**
+
+## More projects
 
 <!-- projects:start -->
-| Project | Description | Stack |
-| :--- | :--- | :--- |
-| [**astroport-deluxe**](https://github.com/mauroalvare/astroport-deluxe)<br/><sub>[Releases](https://github.com/mauroalvare/astroport-deluxe/releases) · [Website](https://mauroalvare.github.io/astroport-deluxe/)</sub> | Unofficial PC port of Astro Bot for Windows and Linux: faster, with HDR, 21:9 and 32:9, and a launcher in ten languages. Based on AstroHybrid. | `C#` `C++` `Python` `PowerShell` `Avalonia` `Vulkan` |
-| [**RetroFusion**](https://github.com/mauroalvare/RetroFusion)<br/><sub>[Latest release](https://github.com/mauroalvare/RetroFusion/releases/latest)</sub> | Retro emulator for Windows and Linux (Z80, 8080/8088, 6502; C64, NES, ZX Spectrum, arcade, PC) that can mix mechanics from different 8-bit games with AI and generate new games in assembly. | `C#` `Python` |
-| [**arduino-ti3**](https://github.com/mauroalvare/arduino-ti3)<br/><sub>[Live demo](https://mauroalvare.github.io/arduino-ti3/)</sub> | Arduino project that monitors electricity use in classrooms, with a web dashboard to see where energy is being wasted. | `JavaScript` `CSS` `HTML` |
+<a href="https://github.com/mauroalvare/RetroFusion"><img src="https://raw.githubusercontent.com/mauroalvare/mauroalvare/output/project-RetroFusion.svg" width="400" alt="RetroFusion: Retro emulator for Windows and Linux (Z80, 8080/8088, 6502; C64, NES, ZX Spectrum, arcade, PC) that can mix mechanics from different 8-bit games with AI and generate new games in assembly." /></a>
+<a href="https://github.com/mauroalvare/arduino-ti3"><img src="https://raw.githubusercontent.com/mauroalvare/mauroalvare/output/project-arduino-ti3.svg" width="400" alt="arduino-ti3: Arduino project that monitors electricity use in classrooms, with a web dashboard to see where energy is being wasted." /></a>
+
+[RetroFusion: latest release](https://github.com/mauroalvare/RetroFusion/releases/latest) · [arduino-ti3: live demo](https://mauroalvare.github.io/arduino-ti3/)
 <!-- projects:end -->
 
 ## Open source

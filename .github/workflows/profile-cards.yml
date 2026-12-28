@@ -1,9 +1,11 @@
 # Keeps the profile README up to date on its own, once a day.
-# - README "Lately..." line and "Projects" table: rebuilt from your repositories and pull requests.
+# - README "Lately..." line and "More projects" section: rebuilt from your repositories and pull requests.
 # - contributions.svg: repositories you don't own where you have pull requests (found automatically).
 # - activity.svg and languages.svg: the "GitHub stats" cards, drawn here instead of by an outside service.
+# - project-*.svg: a card for each repository of "More projects".
 # - github-snake*.svg: optional contribution snake (only shown if you add it to the README).
-# To keep a repository out of "Projects", add its name to HIDE_REPOS below (or archive it).
+# To keep a repository out of "More projects", add its name to HIDE_REPOS below (or archive it).
+# FEATURED_REPO is the one with its own section at the top of the README, written by hand; its picture is in assets/.
 name: Update profile cards
 
 on:
@@ -18,6 +20,7 @@ permissions:
 
 env:
   HIDE_REPOS: mompenaltodibu,labprog1
+  FEATURED_REPO: astroport-deluxe
 
 jobs:
   build:
