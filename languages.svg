@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="140" viewBox="0 0 320 140" role="img">
+<title>Most used languages</title>
+<style>
+text { font: 400 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: #8b949e; }
+.title { font-size: 18px; font-weight: 600; fill: #2f81f7; }
+.value { font-weight: 700; }
+.small { font-size: 12.5px; }
+</style>
+<text x="20" y="30" class="title">Most used languages</text>
+<clipPath id="bar"><rect x="20" y="46" width="280" height="8" rx="4"/></clipPath><g clip-path="url(#bar)"><rect x="20.00" y="46" width="220.92" height="8" fill="#178600"/><rect x="240.92" y="46" width="29.90" height="8" fill="#f34b7d"/><rect x="270.82" y="46" width="24.52" height="8" fill="#3572A5"/><rect x="295.34" y="46" width="4.66" height="8" fill="#8b949e"/></g><circle cx="25" cy="77.5" r="5" fill="#178600"/><text x="37" y="82" class="small">C# 78.9%</text><circle cx="165" cy="77.5" r="5" fill="#f34b7d"/><text x="177" y="82" class="small">C++ 10.7%</text><circle cx="25" cy="104.5" r="5" fill="#3572A5"/><text x="37" y="109" class="small">Python 8.8%</text><circle cx="165" cy="104.5" r="5" fill="#8b949e"/><text x="177" y="109" class="small">PowerShell 1.7%</text>
+</svg>
